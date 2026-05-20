@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Calculator</title>
+        <style>
+           body {
+      background-color: #0c0c0c;
+      margin: 0;
+      text-align: center;
+    }
+    button{
+        background-color: greenyellow;
+        border-radius: 50%;
+        width: 100px;
+        height:100px;
+    }
+    .symbol{
+        background-color: paleturquoise;
+        border-radius: 50%;
+        width: 100px;
+        height:100px;
+    }
+        </style>
+    </head>
+    <body>
+        <h1 style="color: wheat;">Basic Calculator</h1>
+        <div>
+        <input id="display" style="width: 300px; height: 75px; background-color: rgb(63, 62, 62); font-size: 30px;" readonly>
+        <button style="font-size:20px;" class="symbol" onclick="clearDisplay()">AC</button>
+        </div>
+        <div>
+        <button style="font-size:20px;" onclick="appendValue('1')">1</button>
+        <button style="font-size:20px;" onclick="appendValue('2')">2</button>
+        <button style="font-size:20px;" onclick="appendValue('3')">3</button>
+        <button style="font-size:20px;" class="symbol" onclick="appendValue('+')">+</button>
+        </div>
+        <div>
+        <button style="font-size:20px;" onclick="appendValue('4')">4</button>
+        <button style="font-size:20px;" onclick="appendValue('5')">5</button>
+        <button style="font-size:20px;" onclick="appendValue('6')">6</button>
+        <button style="font-size:20px;" class="symbol" onclick="appendValue('-')">-</button>
+        </div>
+        <div>
+        <button style="font-size:20px;" onclick="appendValue('7')">7</button>
+        <button style="font-size:20px;" onclick="appendValue('8')">8</button>
+        <button style="font-size:20px;" onclick="appendValue('9')">9</button>
+        <button style="font-size:20px;" class="symbol" onclick="appendValue('*')">*</button>
+        </div>
+        <div>
+        <button style="font-size:20px;" onclick="appendValue('0')">0</button>
+        <button style="font-size:20px;" class="symbol" onclick="appendValue('.')">.</button>
+        <button style="font-size:20px;" class="symbol" onclick="calculate()">=</button>
+        <button style="font-size:20px;" class="symbol" onclick="appendValue('/')">/</button>
+        </div>
+        <script>
+        let display = document.getElementById("display");
+
+        function appendValue(value) {
+            display.value += value;
+        }
+
+        function clearDisplay() {
+            display.value = "";
+        }
+
+        function calculate() {
+            try {
+                display.value = eval(display.value);
+            }
+            catch {
+                display.value = "Error";
+            }
+        }
+
+    </script>
+    </body>
+</html>
